@@ -1,53 +1,44 @@
-import { HeadingText } from "@/components"
-import { skillsList } from "@/shared"
-import { motion } from "framer-motion"
-
-
-const animationsVariants = {
-    initial: {
-        opacity: 0,
-        y: 100,
-    },
-    animate: (index: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: {
-            delay: 0.05 * index
-        }
-    }),
-    hover: {
-        scale: 1.1,
-      },
-}
+import { HeadingText } from '@/components';
+import { skillGroups } from '@/shared';
 
 export const Skills = () => {
+  return (
+    <section
+      id="skills"
+      className="border-t border-hairline bg-surface py-16 sm:py-20"
+    >
+      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+        <HeadingText subtitle="Ecosistema Cloud, IaC, orquestación, observabilidad y desarrollo que utilizo para operar plataformas con 99.9%+ uptime.">
+          Stack Técnico
+        </HeadingText>
 
-
-    return (
-        <div className="flex justify-center mb-16">
-
-            <section id="skills" className="min-h-[90vh] p-8 flex flex-col gap-8 items-center justify-center max-w-none xl:max-w-[65vw]">
-
-            <HeadingText>Skills</HeadingText>
-
-            <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-800">
-                {skillsList.map((skill, index) => (
-                    <motion.li key={index} 
-                    className="bg-white border border-black/[0.1] rounded-xl px-5 py-3 shadow-[-10px_-10px_30px_4px_rgba(0,0,0,0.1),_10px_10px_30px_4px_rgba(45,78,255,0.15)]"
-                    variants={animationsVariants}
-                    initial='initial'
-                    whileInView='animate'
-                    viewport={{ once: true }}
-                    whileHover='hover'
-                    custom={index}
-                    >
-                        {skill}
-                    </motion.li>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillGroups.map((group) => (
+            <div
+              key={group.category}
+              className="border border-hairline bg-paper p-5 rounded-sm"
+            >
+              <h3 className="text-xs font-mono uppercase tracking-wider text-muted pb-3 border-b border-hairline">
+                {group.category}
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {group.items.map((skill) => (
+                  <li
+                    key={skill}
+                    className="text-sm font-medium text-ink flex items-center gap-2"
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-cobalt/70 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{skill}</span>
+                  </li>
                 ))}
-            </ul>
-
-            </section>
-
+              </ul>
+            </div>
+          ))}
         </div>
-    )
-}
+      </div>
+    </section>
+  );
+};

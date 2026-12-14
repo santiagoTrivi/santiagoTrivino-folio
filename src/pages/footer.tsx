@@ -1,14 +1,10 @@
-
-
 export const Footer = () => {
-    return(
-        <footer className="mb-10 px-4 text-center text-gray-500">
-            <small className="mb-2 block text-xs">
-                &copy; 2023 Santiago Triviño. All right reserved.
-            </small>
-            <p className="text-xs">
-                <span className="font-semibold">About this Website:</span> Personal portfolio built with React, vite and Tailwind, hosted in Github pages 
-            </p>
-        </footer>
-    )
-}
+  return (
+    <footer className="border-t border-hairline bg-surface py-8">
+      <div className="mx-auto max-w-5xl px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted">
+        <p>&copy; {new Date().getFullYear()} Santiago Triviño. Todos los derechos reservados.</p>
+        <p className="font-mono">React · TypeScript · Tailwind CSS</p>
+      </div>
+    </footer>
+  );
+};
